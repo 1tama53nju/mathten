@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathMaster — Eksponen & Logaritma</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070d;--bg2:#0e0e18;--bg3:#14141f;--card:#111119;--card2:#181824;
+  --border:#232334;--border2:#30304a;--accent:#6c63ff;--accent2:#9d97f5;
+  --accent3:#4a44b5;--green:#22c984;--amber:#f59e0b;--red:#ef4444;
+  --cyan:#22d3ee;--text:#eaeaf5;--text2:#8888aa;--text3:#4a4a68;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;font-size:15px}
+h1,h2,h3,h4,h5{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}
+code,.mono{font-family:'JetBrains Mono',monospace}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(7,7,13,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;gap:1rem;height:58px}
+.nav-logo{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px;color:var(--text);white-space:nowrap}
+.nav-logo .accent{color:var(--accent)}
+.badge-logo{background:var(--accent3);color:var(--accent2);font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;letter-spacing:.5px}
+.nav-tabs{display:flex;gap:2px;flex:1;margin-left:1.5rem;overflow-x:auto}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:6px 13px;border-radius:7px;border:none;background:transparent;color:var(--text2);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;white-space:nowrap}
+.nav-tab:hover{background:var(--bg3);color:var(--text)}
+.nav-tab.active{background:var(--accent);color:white}
+.nav-tab.active-log{background:var(--green);color:#041a0f}
+
+/* HERO */
+.hero{padding:3.5rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(108,99,255,.1) 0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--border2);padding:5px 14px;border-radius:999px;font-size:12px;color:var(--text2);margin-bottom:1.5rem}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;letter-spacing:-.5px;margin-bottom:1rem}
+.hl{color:var(--accent)}
+.hl2{color:var(--green)}
+.hero p{color:var(--text2);max-width:500px;margin:0 auto 2rem;line-height:1.7;font-size:14.5px}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{padding:10px 22px;border-radius:9px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s}
+.btn-primary{background:var(--accent);color:white}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--card2);border-color:var(--accent)}
+.btn-green{background:var(--green);color:#041a0f;font-weight:700}
+.btn-green:hover{filter:brightness(1.1)}
+
+/* SECTIONS */
+.section{display:none;padding:2rem;max-width:960px;margin:0 auto;animation:fadeIn .28s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.home-section{display:none;max-width:960px;margin:0 auto}
+.home-section.active{display:block}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.4rem;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.topic-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:.3s}
+.topic-card:hover{border-color:var(--border2);background:var(--card2);transform:translateY(-2px)}
+.topic-card:hover::after{transform:scaleX(1)}
+.topic-card.green::after{background:var(--green)}
+.topic-card-icon{font-size:1.8rem;margin-bottom:.8rem}
+.topic-card h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem}
+.topic-card p{font-size:13px;color:var(--text2);line-height:1.6}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;margin-top:.8rem;font-weight:600}
+.tag-purple{background:rgba(108,99,255,.15);color:var(--accent2)}
+.tag-green{background:rgba(34,201,132,.15);color:var(--green)}
+.tag-amber{background:rgba(245,158,11,.15);color:var(--amber)}
+
+/* MATERI HEADER */
+.materi-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border)}
+.materi-title{font-size:1.4rem;font-weight:800}
+.back-btn{background:var(--card2);border:1px solid var(--border);padding:6px 12px;border-radius:7px;color:var(--text2);font-size:13px;cursor:pointer;transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500}
+.back-btn:hover{color:var(--text);border-color:var(--border2)}
+.subtopic-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.5rem}
+.subtab{padding:6px 14px;border-radius:7px;background:var(--card2);border:1px solid var(--border);color:var(--text2);font-size:13px;cursor:pointer;transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500}
+.subtab:hover{border-color:var(--border2);color:var(--text)}
+.subtab.active{background:var(--accent);border-color:var(--accent);color:white}
+.subtab.active-g{background:var(--green);border-color:var(--green);color:#041a0f}
+
+/* CONTENT */
+.content-box{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.6rem;margin-bottom:1.2rem}
+.content-box h3{font-size:1.05rem;font-weight:700;margin-bottom:.9rem;color:var(--accent2)}
+.content-box h3.g{color:var(--green)}
+.content-box p{color:var(--text2);line-height:1.8;margin-bottom:.7rem;font-size:14px}
+.formula-box{background:var(--bg2);border:1px solid var(--border2);border-radius:9px;padding:.9rem 1.3rem;margin:.8rem 0;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--cyan);line-height:2}
+.formula-box .lbl{font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;display:block;font-weight:600}
+.tip-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.22);border-radius:9px;padding:.9rem 1.1rem;margin:.8rem 0;display:flex;gap:.7rem}
+.tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+.tip-box p{color:var(--amber);font-size:13.5px;line-height:1.7;margin:0}
+.note-box{background:rgba(34,201,132,.07);border:1px solid rgba(34,201,132,.18);border-radius:9px;padding:.9rem 1.1rem;margin:.8rem 0}
+.note-box p{color:var(--green);font-size:13.5px;line-height:1.7;margin:0}
+.ex-box{background:var(--bg3);border-radius:9px;padding:.9rem 1.3rem;margin:.8rem 0;border-left:2px solid var(--accent)}
+.ex-box.g{border-left-color:var(--green)}
+.ex-lbl{font-size:10.5px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;font-weight:600}
+.ex-q{font-weight:600;margin-bottom:.4rem;color:var(--text);font-size:14.5px}
+.ex-a{color:var(--text2);font-size:13.5px;line-height:1.9}
+.step{display:flex;gap:.7rem;margin:.4rem 0;font-size:13.5px;color:var(--text2)}
+.sn{width:20px;height:20px;border-radius:50%;background:var(--accent);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sn.g{background:var(--green);color:#041a0f}
+.st{line-height:1.7;flex:1}
+table.rumus{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:13.5px}
+table.rumus th{background:var(--bg3);padding:9px 13px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);border-bottom:1px solid var(--border2);font-weight:600}
+table.rumus td{padding:9px 13px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+table.rumus td.mono{color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:12.5px}
+table.rumus tr:hover td{background:var(--bg3)}
+
+/* SIFAT CARDS (LOG) */
+.sifat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:.9rem;overflow:hidden}
+.sifat-head{background:var(--bg3);padding:.75rem 1.2rem;display:flex;align-items:center;gap:.8rem;border-bottom:1px solid var(--border)}
+.sifat-num{width:26px;height:26px;border-radius:6px;background:rgba(34,201,132,.2);color:var(--green);font-weight:700;font-size:11.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sifat-name{font-weight:700;font-size:.9rem;color:var(--text)}
+.sifat-body{padding:1rem 1.2rem}
+.sifat-formula{background:var(--bg);border:1px solid var(--border2);border-radius:7px;padding:.6rem 1rem;margin-bottom:.7rem;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);line-height:1.9}
+.sifat-ex{background:rgba(34,201,132,.05);border:1px solid rgba(34,201,132,.13);border-radius:7px;padding:.6rem 1rem}
+.sifat-ex .ex-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:.3rem;display:block;font-weight:600}
+.sifat-ex .ex-content{font-size:13px;color:var(--text2);line-height:1.8}
+
+/* SOAL */
+.score-bar{display:flex;align-items:center;gap:1rem;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:.9rem 1.1rem;margin-bottom:1.2rem}
+.score-info{flex:1}
+.score-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.score-val{font-size:1.4rem;font-weight:800;color:var(--accent)}
+.progress-track{flex:2;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s ease}
+.filter-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.chip{padding:5px 11px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);color:var(--text2);background:transparent;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s}
+.chip:hover{border-color:var(--border2);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:white}
+.chip.active-g{background:var(--green);border-color:var(--green);color:#041a0f}
+.soal-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.4rem;margin-bottom:.9rem;transition:border-color .18s}
+.soal-card:hover{border-color:var(--border2)}
+.soal-meta{display:flex;gap:.4rem;margin-bottom:.7rem;flex-wrap:wrap}
+.level-badge{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:700}
+.lv-easy{background:rgba(34,201,132,.13);color:var(--green)}
+.lv-med{background:rgba(245,158,11,.13);color:var(--amber)}
+.lv-hard{background:rgba(239,68,68,.13);color:var(--red)}
+.topic-badge{font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(108,99,255,.13);color:var(--accent2)}
+.soal-text{font-size:14.5px;font-weight:600;margin-bottom:.9rem;line-height:1.65}
+.options{display:grid;gap:.4rem;margin-bottom:.9rem}
+.option{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 13px;cursor:pointer;font-size:13.5px;color:var(--text2);transition:all .18s;text-align:left;width:100%;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500}
+.option:hover:not(:disabled){background:var(--card2);border-color:var(--border2);color:var(--text)}
+.option.correct{background:rgba(34,201,132,.1);border-color:var(--green);color:var(--green);font-weight:600}
+.option.wrong{background:rgba(239,68,68,.09);border-color:var(--red);color:var(--red)}
+.option:disabled{cursor:default}
+.pembahasan{background:var(--bg2);border:1px solid var(--border2);border-radius:9px;padding:1.1rem;display:none;margin-top:.7rem}
+.pembahasan.show{display:block;animation:fadeIn .25s ease}
+.pem-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:.7rem;font-weight:600}
+.pem-content{font-size:13px;color:var(--text2);line-height:1.85}
+.show-btn{background:transparent;border:1px solid var(--border2);padding:6px 13px;border-radius:6px;color:var(--text2);font-size:12.5px;cursor:pointer;transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500}
+.show-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* SOLVER */
+.solver-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;margin-bottom:1.2rem}
+.solver-title{font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.solver-sub{font-size:13px;color:var(--text2);margin-bottom:1.4rem;line-height:1.65}
+.solver-row{display:flex;gap:.7rem;margin-bottom:.8rem;flex-wrap:wrap}
+.solver-input{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:11px 14px;color:var(--text);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;resize:vertical}
+.solver-input:focus{border-color:var(--accent)}
+.solver-select{background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:11px 14px;color:var(--text);font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer}
+.solver-select:focus{border-color:var(--accent)}
+.solver-result{background:var(--bg2);border:1px solid var(--border2);border-radius:11px;padding:1.4rem;margin-top:1.3rem;display:none}
+.solver-result.show{display:block;animation:fadeIn .25s ease}
+.solver-result-head{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--border)}
+.solver-result-icon{width:30px;height:30px;border-radius:7px;background:rgba(108,99,255,.15);display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.solver-result h4{font-size:.9rem;font-weight:700}
+.s-step{display:flex;gap:.7rem;padding:.65rem 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2);line-height:1.7}
+.s-step:last-child{border-bottom:none}
+.s-step-n{width:22px;height:22px;border-radius:50%;background:var(--accent3);color:var(--accent2);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.loading{display:none;text-align:center;padding:2rem;color:var(--text2);font-size:13.5px}
+.loading.show{display:block}
+.spinner{width:30px;height:30px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto .8rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TIPS */
+.trick-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.4rem;margin-bottom:.9rem}
+.trick-num{width:30px;height:30px;border-radius:7px;background:var(--accent3);color:var(--accent2);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+.trick-num.g{background:rgba(34,201,132,.18);color:var(--green)}
+.trick-card h4{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.trick-card p{font-size:13.5px;color:var(--text2);line-height:1.7;margin-bottom:.4rem}
+.ex-list{list-style:none;margin-top:.7rem}
+.ex-list li{padding:.28rem 0;font-size:13px;color:var(--text2);border-bottom:1px solid var(--border);display:flex;gap:.5rem;line-height:1.6}
+.ex-list li:last-child{border-bottom:none}
+.ex-list li::before{content:'→';color:var(--accent2);font-size:11px;flex-shrink:0;margin-top:3px}
+.ex-list.g li::before{color:var(--green)}
+
+/* POPUP */
+.result-popup{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--card);border:1px solid var(--border2);border-radius:13px;padding:.9rem 1.4rem;display:none;z-index:200}
+.result-popup.show{display:flex;align-items:center;gap:.7rem;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(15px);opacity:0}to{transform:translateY(0);opacity:1}}
+.rp-icon{font-size:1.4rem}
+.rp-text{font-size:13.5px;font-weight:600}
+.rp-sub{font-size:11.5px;color:var(--text2)}
+
+.section-title{font-size:1.2rem;font-weight:800;margin-bottom:1.3rem;letter-spacing:-.2px}
+.section-title .a{color:var(--accent)}
+.section-title .g{color:var(--green)}
+
+@media(max-width:600px){
+  .nav-tabs{gap:1px}
+  .nav-tab{padding:5px 8px;font-size:11.5px}
+  .hero{padding:2.5rem 1rem 2rem}
+  .section{padding:1rem}
+  .solver-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo"><span class="accent">Math</span>Master <span class="badge-logo">BETA</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showMain('home')">🏠 Beranda</button>
+    <button class="nav-tab" onclick="showMain('eksponen')">⚡ Eksponen</button>
+    <button class="nav-tab" onclick="showMain('logaritma')">📐 Logaritma</button>
+    <button class="nav-tab" onclick="showMain('solver')">🤖 AI Solver</button>
+    <button class="nav-tab" onclick="showMain('tips')">✨ Tips & Trik</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="home-section active">
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span>Platform Pembelajaran Matematika</div>
+    <h1>Kuasai <span class="hl">Eksponen</span> &amp;<br><span class="hl2">Logaritma</span></h1>
+    <p>Materi lengkap dari dasar hingga tingkat lanjut, latihan soal bervariasi dengan pembahasan langkah per langkah, dan fitur AI Solver yang siap membantu.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="showMain('eksponen')">⚡ Belajar Eksponen</button>
+      <button class="btn btn-green" onclick="showMain('logaritma')">📐 Belajar Logaritma</button>
+      <button class="btn btn-outline" onclick="showMain('solver')">🤖 Coba AI Solver</button>
+    </div>
+  </div>
+  <div style="padding:0 2rem 3rem;max-width:960px;margin:0 auto">
+    <p class="section-title">🗂️ Semua <span class="a">Topik</span></p>
+    <div class="cards-grid">
+      <div class="topic-card" onclick="showMain('eksponen');showSubtab('e-materi','eksponen')">
+        <div class="topic-card-icon">⚡</div>
+        <h3>Materi Eksponen</h3>
+        <p>Definisi, sifat-sifat, bentuk akar, persamaan, dan pertidaksamaan eksponen dari dasar hingga mahir.</p>
+        <span class="tag tag-purple">6 Sub-topik</span>
+      </div>
+      <div class="topic-card" onclick="showMain('eksponen');showSubtab('e-soal','eksponen')">
+        <div class="topic-card-icon">📝</div>
+        <h3>Latihan Soal Eksponen</h3>
+        <p>20+ soal dengan tingkat kesulitan bervariasi, dilengkapi pembahasan lengkap setiap soal.</p>
+        <span class="tag tag-amber">20+ Soal</span>
+      </div>
+      <div class="topic-card green" onclick="showMain('logaritma');showSubtab('l-materi','logaritma')">
+        <div class="topic-card-icon">📐</div>
+        <h3>Materi Logaritma</h3>
+        <p>Definisi, 11 sifat logaritma lengkap dengan contoh, logaritma natural, persamaan, dan pertidaksamaan.</p>
+        <span class="tag tag-green">5 Sub-topik + 11 Sifat</span>
+      </div>
+      <div class="topic-card green" onclick="showMain('logaritma');showSubtab('l-soal','logaritma')">
+        <div class="topic-card-icon">✍️</div>
+        <h3>Latihan Soal Logaritma</h3>
+        <p>20+ soal logaritma dari mudah hingga sulit, dilengkapi pembahasan detail setiap soal.</p>
+        <span class="tag tag-green">20+ Soal</span>
+      </div>
+      <div class="topic-card" onclick="showMain('solver')">
+        <div class="topic-card-icon">🤖</div>
+        <h3>AI Solver</h3>
+        <p>Ketik soal eksponen atau logaritma, AI akan memberikan solusi dan penjelasan langkah per langkah.</p>
+        <span class="tag tag-purple">Didukung AI</span>
+      </div>
+      <div class="topic-card" onclick="showMain('tips')">
+        <div class="topic-card-icon">✨</div>
+        <h3>Tips &amp; Trik</h3>
+        <p>Cara cepat dan strategi jitu mengerjakan soal eksponen dan logaritma dengan efisien.</p>
+        <span class="tag tag-amber">Wajib Dibaca</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EKSPONEN -->
+<div id="eksponen" class="section">
+  <div class="materi-header">
+    <button class="back-btn" onclick="showMain('home')">← Kembali</button>
+    <div class="materi-title">⚡ Eksponen</div>
+  </div>
+  <div class="subtopic-tabs">
+    <button class="subtab active" onclick="showSubtab('e-materi','eksponen')">📖 Materi</button>
+    <button class="subtab" onclick="showSubtab('e-soal','eksponen')">📝 Latihan Soal</button>
+  </div>
+  <div id="e-materi" class="subpanel">
+    <div class="subtopic-tabs" style="margin-bottom:1rem">
+      <button class="subtab active" onclick="showEkspTopic('e-t1')">1. Definisi</button>
+      <button class="subtab" onclick="showEkspTopic('e-t2')">2. Sifat-Sifat</button>
+      <button class="subtab" onclick="showEkspTopic('e-t3')">3. Pangkat Nol &amp; Negatif</button>
+      <button class="subtab" onclick="showEkspTopic('e-t4')">4. Pangkat Pecahan &amp; Akar</button>
+      <button class="subtab" onclick="showEkspTopic('e-t5')">5. Persamaan Eksponen</button>
+      <button class="subtab" onclick="showEkspTopic('e-t6')">6. Pertidaksamaan Eksponen</button>
+    </div>
+    <div id="e-t1" class="etopic">
+      <div class="content-box">
+        <h3>Definisi Bilangan Berpangkat</h3>
+        <p>Bilangan berpangkat (eksponen) adalah perkalian berulang suatu bilangan dengan dirinya sendiri sebanyak nilai pangkatnya.</p>
+        <div class="formula-box"><span class="lbl">Bentuk Umum</span>aⁿ = a × a × a × ... × a  (sebanyak n kali)<br><br>Keterangan:<br>a = basis (bilangan pokok)<br>n = eksponen (pangkat)</div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh</div>
+          <div class="ex-q">Hitung nilai 2⁵</div>
+          <div class="ex-a">2⁵ = 2 × 2 × 2 × 2 × 2 = <strong style="color:var(--accent2)">32</strong></div>
+        </div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh</div>
+          <div class="ex-q">Hitung nilai 3⁴</div>
+          <div class="ex-a">3⁴ = 3 × 3 × 3 × 3 = <strong style="color:var(--accent2)">81</strong></div>
+        </div>
+        <div class="tip-box"><div class="tip-icon">💡</div><p>Pangkat 2 disebut "kuadrat" dan pangkat 3 disebut "kubik". Contoh: 5² dibaca "5 kuadrat", 2³ dibaca "2 kubik".</p></div>
+      </div>
+      <div class="content-box">
+        <h3>Tabel Pangkat Penting</h3>
+        <table class="rumus">
+          <tr><th>Basis</th><th>Pangkat 2</th><th>Pangkat 3</th><th>Pangkat 4</th><th>Pangkat 5</th></tr>
+          <tr><td class="mono">2</td><td>4</td><td>8</td><td>16</td><td>32</td></tr>
+          <tr><td class="mono">3</td><td>9</td><td>27</td><td>81</td><td>243</td></tr>
+          <tr><td class="mono">4</td><td>16</td><td>64</td><td>256</td><td>1.024</td></tr>
+          <tr><td class="mono">5</td><td>25</td><td>125</td><td>625</td><td>3.125</td></tr>
+          <tr><td class="mono">10</td><td>100</td><td>1.000</td><td>10.000</td><td>100.000</td></tr>
+        </table>
+      </div>
+    </div>
+    <div id="e-t2" class="etopic" style="display:none">
+      <div class="content-box">
+        <h3>Sifat-Sifat Eksponen</h3>
+        <p>Berikut adalah sifat-sifat dasar eksponen yang wajib dikuasai untuk menyelesaikan berbagai jenis soal.</p>
+        <table class="rumus">
+          <tr><th>Sifat</th><th>Rumus</th><th>Contoh</th></tr>
+          <tr><td>Perkalian basis sama</td><td>aᵐ × aⁿ = aᵐ⁺ⁿ</td><td>2³ × 2⁴ = 2⁷ = 128</td></tr>
+          <tr><td>Pembagian basis sama</td><td>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</td><td>3⁵ ÷ 3² = 3³ = 27</td></tr>
+          <tr><td>Pangkat dari pangkat</td><td>(aᵐ)ⁿ = aᵐˣⁿ</td><td>(2³)² = 2⁶ = 64</td></tr>
+          <tr><td>Pangkat dari perkalian</td><td>(ab)ⁿ = aⁿ × bⁿ</td><td>(2×3)² = 4 × 9 = 36</td></tr>
+          <tr><td>Pangkat dari pecahan</td><td>(a/b)ⁿ = aⁿ/bⁿ</td><td>(2/3)² = 4/9</td></tr>
+        </table>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh – Sifat 1: Perkalian Basis Sama</div>
+          <div class="ex-q">Sederhanakan: 2³ × 2⁵</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Basis sama (= 2), sehingga pangkat dijumlahkan: 3 + 5 = 8</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">Hasil: 2⁸ = 256</div></div>
+          </div>
+        </div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh – Sifat 3: Pangkat dari Pangkat</div>
+          <div class="ex-q">Sederhanakan: (3²)⁴</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Pangkat dikalikan: 2 × 4 = 8</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">Hasil: 3⁸ = 6.561</div></div>
+          </div>
+        </div>
+        <div class="tip-box"><div class="tip-icon">🧠</div><p>Cara mudah mengingat: "Kali → jumlahkan pangkat, Bagi → kurangi pangkat, Pangkat dari pangkat → kalikan pangkat".</p></div>
+      </div>
+    </div>
+    <div id="e-t3" class="etopic" style="display:none">
+      <div class="content-box">
+        <h3>Pangkat Nol dan Pangkat Negatif</h3>
+        <div class="formula-box"><span class="lbl">Pangkat Nol</span>a⁰ = 1  (untuk a ≠ 0)<br><br>Contoh:  5⁰ = 1 ,  100⁰ = 1 ,  (a+b)⁰ = 1</div>
+        <div class="tip-box"><div class="tip-icon">💡</div><p>Bilangan apa pun (kecuali 0) yang dipangkatkan nol selalu menghasilkan 1. Aturan ini berlaku untuk semua jenis basis, termasuk pecahan dan akar.</p></div>
+        <div class="formula-box"><span class="lbl">Pangkat Negatif</span>a⁻ⁿ = 1/aⁿ<br><br>Contoh:  2⁻³ = 1/2³ = 1/8</div>
+        <p>Pangkat negatif berarti basis berpindah ke penyebut pecahan dengan pangkat yang menjadi positif.</p>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh 1</div>
+          <div class="ex-q">Sederhanakan: 5⁻²</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">5⁻² = 1/5²  (pangkat negatif → pindah ke penyebut)</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">= 1/25</div></div>
+          </div>
+        </div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh 2 – Pecahan dengan Pangkat Negatif</div>
+          <div class="ex-q">Sederhanakan: (3/4)⁻²</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Pangkat negatif pada pecahan → balik pecahan terlebih dahulu: (4/3)²</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">= 4²/3² = 16/9</div></div>
+          </div>
+        </div>
+        <div class="note-box"><p>Ringkasan:  a⁰ = 1  |  a⁻ⁿ = 1/aⁿ  |  (a/b)⁻ⁿ = (b/a)ⁿ</p></div>
+      </div>
+    </div>
+    <div id="e-t4" class="etopic" style="display:none">
+      <div class="content-box">
+        <h3>Pangkat Pecahan dan Bentuk Akar</h3>
+        <div class="formula-box"><span class="lbl">Hubungan Pangkat Pecahan dan Akar</span>a^(1/n) = ⁿ√a   (akar ke-n dari a)<br>a^(m/n) = ⁿ√(aᵐ) = (ⁿ√a)ᵐ<br><br>Contoh:<br>4^(1/2) = √4 = 2<br>8^(1/3) = ³√8 = 2<br>27^(2/3) = (³√27)² = 3² = 9</div>
+        <div class="tip-box"><div class="tip-icon">🔑</div><p>Kunci utama: penyebut pada pangkat pecahan menentukan indeks akar, pembilang menentukan pangkat basis. Jadi a^(m/n) berarti akar ke-n dari a, kemudian hasilnya dipangkatkan m.</p></div>
+        <div class="content-box" style="background:var(--bg2);border:1px solid var(--border2);margin-top:.8rem">
+          <h3>Sifat-Sifat Bentuk Akar</h3>
+          <table class="rumus">
+            <tr><th>Sifat</th><th>Rumus</th></tr>
+            <tr><td>Perkalian akar</td><td>√a × √b = √(ab)</td></tr>
+            <tr><td>Pembagian akar</td><td>√a ÷ √b = √(a/b)</td></tr>
+            <tr><td>Akar bersarang</td><td>√(√a) = a^(1/4)</td></tr>
+            <tr><td>Merasionalkan penyebut</td><td>1/√a = √a/a</td></tr>
+          </table>
+        </div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh – Merasionalkan Penyebut</div>
+          <div class="ex-q">Sederhanakan: 6/√3</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Kalikan pembilang dan penyebut dengan √3</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">= 6√3 / (√3 × √3) = 6√3 / 3 = 2√3</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="e-t5" class="etopic" style="display:none">
+      <div class="content-box">
+        <h3>Persamaan Eksponen</h3>
+        <p>Persamaan eksponen adalah persamaan yang variabelnya terdapat pada pangkat. Terdapat tiga tipe utama yang perlu dikuasai.</p>
+        <div class="formula-box"><span class="lbl">Tipe 1 – Basis Sama</span>Jika aᶠ⁽ˣ⁾ = aᵍ⁽ˣ⁾, maka f(x) = g(x)</div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh Tipe 1</div>
+          <div class="ex-q">Selesaikan: 2^(x+3) = 2^(2x−1)</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Basis sama (= 2), sehingga pangkat disamakan</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">x + 3 = 2x − 1</div></div>
+            <div class="step"><div class="sn">3</div><div class="st">3 + 1 = 2x − x  →  x = 4</div></div>
+          </div>
+        </div>
+        <div class="formula-box"><span class="lbl">Tipe 2 – Ubah ke Basis Sama</span>Contoh:  4^x = 8<br>(2²)^x = 2³  →  2^(2x) = 2³  →  2x = 3  →  x = 3/2</div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh Tipe 2</div>
+          <div class="ex-q">Selesaikan: 9^x = 27</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Ubah ke basis 3: (3²)^x = 3³</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">3^(2x) = 3³  →  2x = 3  →  x = 3/2</div></div>
+          </div>
+        </div>
+        <div class="formula-box"><span class="lbl">Tipe 3 – Substitusi (Bentuk Kuadrat)</span>Contoh:  4^x − 5·2^x + 4 = 0<br>Misalkan p = 2^x, maka p² − 5p + 4 = 0<br>(p−1)(p−4) = 0  →  p = 1 atau p = 4<br>2^x = 1 = 2⁰ → x = 0  ;  2^x = 4 = 2² → x = 2</div>
+      </div>
+    </div>
+    <div id="e-t6" class="etopic" style="display:none">
+      <div class="content-box">
+        <h3>Pertidaksamaan Eksponen</h3>
+        <div class="formula-box"><span class="lbl">Aturan Tanda</span>Jika a > 1:<br>aᶠ⁽ˣ⁾ &gt; aᵍ⁽ˣ⁾  ⟺  f(x) &gt; g(x)   (tanda TETAP)<br><br>Jika 0 &lt; a &lt; 1:<br>aᶠ⁽ˣ⁾ &gt; aᵍ⁽ˣ⁾  ⟺  f(x) &lt; g(x)   (tanda BERBALIK)</div>
+        <div class="tip-box"><div class="tip-icon">⚠️</div><p>Perhatikan nilai basis dengan seksama. Jika basis berada di antara 0 dan 1 (misalnya 1/2), tanda pertidaksamaan akan berbalik. Ini adalah jebakan yang sering muncul di soal ujian.</p></div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh 1 – Basis lebih dari 1</div>
+          <div class="ex-q">Selesaikan: 3^(x−1) > 9</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Ubah 9 = 3², sehingga: 3^(x−1) > 3²</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">Basis 3 > 1, tanda tetap: x − 1 > 2</div></div>
+            <div class="step"><div class="sn">3</div><div class="st">x > 3</div></div>
+          </div>
+        </div>
+        <div class="ex-box">
+          <div class="ex-lbl">Contoh 2 – Basis antara 0 dan 1</div>
+          <div class="ex-q">Selesaikan: (1/2)^(2x+1) ≥ (1/2)^(x−2)</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn">1</div><div class="st">Basis 1/2 berada di antara 0 dan 1, sehingga tanda berbalik</div></div>
+            <div class="step"><div class="sn">2</div><div class="st">2x + 1 ≤ x − 2</div></div>
+            <div class="step"><div class="sn">3</div><div class="st">x ≤ −3</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="e-soal" class="subpanel" style="display:none">
+    <div class="score-bar">
+      <div class="score-info"><div class="score-label">Skor</div><div class="score-val" id="e-score">0 / 0</div></div>
+      <div class="progress-track"><div class="progress-fill" id="e-progress" style="width:0%"></div></div>
+    </div>
+    <div class="filter-chips">
+      <button class="chip active" onclick="filterSoal('all','e')">Semua</button>
+      <button class="chip" onclick="filterSoal('mudah','e')">🟢 Mudah</button>
+      <button class="chip" onclick="filterSoal('sedang','e')">🟡 Sedang</button>
+      <button class="chip" onclick="filterSoal('sulit','e')">🔴 Sulit</button>
+    </div>
+    <div id="e-soal-list"></div>
+  </div>
+</div>
+
+<!-- LOGARITMA -->
+<div id="logaritma" class="section">
+  <div class="materi-header">
+    <button class="back-btn" onclick="showMain('home')">← Kembali</button>
+    <div class="materi-title" style="color:var(--green)">📐 Logaritma</div>
+  </div>
+  <div class="subtopic-tabs">
+    <button class="subtab active-g" onclick="showSubtab('l-materi','logaritma')">📖 Materi</button>
+    <button class="subtab" onclick="showSubtab('l-soal','logaritma')">📝 Latihan Soal</button>
+  </div>
+  <div id="l-materi" class="subpanel">
+    <div class="subtopic-tabs" style="margin-bottom:1rem">
+      <button class="subtab active-g" onclick="showLogTopic('l-t1')">1. Definisi</button>
+      <button class="subtab" onclick="showLogTopic('l-t2')">2. Sifat-Sifat (11 Sifat)</button>
+      <button class="subtab" onclick="showLogTopic('l-t3')">3. Log Natural &amp; Log 10</button>
+      <button class="subtab" onclick="showLogTopic('l-t4')">4. Persamaan Log</button>
+      <button class="subtab" onclick="showLogTopic('l-t5')">5. Pertidaksamaan Log</button>
+    </div>
+    <div id="l-t1" class="ltopic">
+      <div class="content-box">
+        <h3 class="g">Definisi Logaritma</h3>
+        <p>Logaritma adalah kebalikan (invers) dari operasi eksponen. Jika eksponen menjawab pertanyaan "hasilnya berapa?", maka logaritma menjawab "pangkatnya berapa?".</p>
+        <div class="formula-box"><span class="lbl">Hubungan Eksponen dan Logaritma</span>aⁿ = b  ⟺  ᵃlog b = n<br><br>Dibaca: "logaritma b berbasis a = n"<br><br>Syarat: a > 0,  a ≠ 1,  b > 0</div>
+        <div class="ex-box g">
+          <div class="ex-lbl">Contoh Konversi</div>
+          <div class="ex-q">Diketahui 2³ = 8. Tentukan ²log 8.</div>
+          <div class="ex-a">Karena 2³ = 8, maka ²log 8 = <strong style="color:var(--green)">3</strong><br>Artinya: bilangan 2 harus dipangkatkan berapa agar menghasilkan 8? Jawabannya 3.</div>
+        </div>
+        <div class="ex-box g">
+          <div class="ex-lbl">Contoh</div>
+          <div class="ex-q">Tentukan nilai ⁵log 125</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn g">1</div><div class="st">Pertanyaan: 5 dipangkatkan berapa agar menghasilkan 125?</div></div>
+            <div class="step"><div class="sn g">2</div><div class="st">5³ = 125, sehingga ⁵log 125 = 3</div></div>
+          </div>
+        </div>
+        <div class="note-box"><p>Nilai-nilai penting:  ᵃlog 1 = 0  |  ᵃlog a = 1  |  ᵃlog aⁿ = n  |  a^(ᵃlog b) = b</p></div>
+      </div>
+    </div>
+    <div id="l-t2" class="ltopic" style="display:none">
+      <div class="content-box" style="padding-bottom:.5rem">
+        <h3 class="g">11 Sifat Logaritma</h3>
+        <p>Berikut adalah 11 sifat logaritma yang lengkap. Setiap sifat dilengkapi dengan contoh penerapannya.</p>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">1</div><div class="sifat-name">Logaritma dari 1 selalu nol</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog 1 = 0   (untuk setiap basis a > 0, a ≠ 1)</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">²log 1 = 0 ,  ¹⁰log 1 = 0 ,  ⁵log 1 = 0<br>Alasan: a⁰ = 1 untuk semua a ≠ 0, sehingga pangkatnya adalah 0.</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">2</div><div class="sifat-name">Logaritma basis dari basis sendiri = 1</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog a = 1   (untuk setiap basis a > 0, a ≠ 1)</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">²log 2 = 1 ,  ³log 3 = 1 ,  ¹⁰log 10 = 1<br>Alasan: a¹ = a, sehingga pangkatnya adalah 1.</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">3</div><div class="sifat-name">Logaritma dari basis berpangkat n = n</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog aⁿ = n</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">²log 2⁵ = 5 ,  ³log 3⁴ = 4 ,  ¹⁰log 10³ = 3<br>Soal: Hitung ²log 32<br>→ 32 = 2⁵, sehingga ²log 32 = ²log 2⁵ = 5</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">4</div><div class="sifat-name">Logaritma dari perkalian = penjumlahan logaritma</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog (b × c) = ᵃlog b + ᵃlog c</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">Hitung ²log 4 + ²log 8<br>→ ²log (4 × 8) = ²log 32 = ²log 2⁵ = 5<br><br>Hitung ²log 12 (jika ²log 3 = 1,585)<br>→ ²log (4 × 3) = ²log 4 + ²log 3 = 2 + 1,585 = 3,585</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">5</div><div class="sifat-name">Logaritma dari pembagian = selisih logaritma</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog (b/c) = ᵃlog b − ᵃlog c</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">Hitung ²log 16 − ²log 4<br>→ ²log (16/4) = ²log 4 = 2<br><br>Hitung ²log 6 − ²log 3<br>→ ²log (6/3) = ²log 2 = 1</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">6</div><div class="sifat-name">Logaritma dari bilangan berpangkat</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog bⁿ = n × ᵃlog b</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">Hitung ²log 8<br>→ ²log 2³ = 3 × ²log 2 = 3 × 1 = 3<br><br>Sederhanakan: ³log 81<br>→ ³log 3⁴ = 4 × ³log 3 = 4 × 1 = 4</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">7</div><div class="sifat-name">Ganti basis (Change of Base)</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog b = log b / log a  =  ln b / ln a</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">Hitung ⁴log 32<br>→ log 32 / log 4 = (5 log 2) / (2 log 2) = 5/2<br><br>Hitung ⁸log 27<br>→ log 27 / log 8 = (3 log 3) / (3 log 2) = log 3 / log 2</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">8</div><div class="sifat-name">Membalik basis</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog b = 1 / (ᵇlog a)</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">Hitung ⁸log 2<br>→ 1 / (²log 8) = 1 / (²log 2³) = 1/3<br><br>Hitung ²⁷log 3<br>→ 1 / (³log 27) = 1/3</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">9</div><div class="sifat-name">Sifat rantai (Chain Rule)</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃlog b × ᵇlog c = ᵃlog c</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">Hitung ²log 3 × ³log 8<br>→ ²log 3 × ³log 8 = ²log 8 = ²log 2³ = 3<br><br>Hitung ²log 5 × ⁵log 32<br>→ ²log 32 = ²log 2⁵ = 5</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">10</div><div class="sifat-name">Basis dipangkatkan logaritmanya = bilangan itu sendiri</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">a^(ᵃlog b) = b</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">2^(²log 5) = 5<br>10^(log 3) = 3<br>3^(³log 7) = 7<br><br>Ini adalah konsekuensi langsung dari definisi logaritma sebagai invers eksponen.</div></div>
+        </div>
+      </div>
+
+      <div class="sifat-card">
+        <div class="sifat-head"><div class="sifat-num">11</div><div class="sifat-name">Logaritma dengan basis berpangkat</div></div>
+        <div class="sifat-body">
+          <div class="sifat-formula">ᵃⁿlog b = (1/n) × ᵃlog b</div>
+          <div class="sifat-ex"><span class="ex-lbl">Contoh</span><div class="ex-content">Hitung ⁴log 8<br>→ Basis 4 = 2², sehingga ²²log 8 = (1/2) × ²log 8 = (1/2) × 3 = 3/2<br><br>Hitung ⁹log 27<br>→ Basis 9 = 3², sehingga ³²log 27 = (1/2) × ³log 27 = (1/2) × 3 = 3/2</div></div>
+        </div>
+      </div>
+
+      <div class="tip-box"><div class="tip-icon">🔑</div><p>Sifat yang paling sering muncul di soal ujian: Sifat 4 (perkalian), Sifat 5 (pembagian), Sifat 6 (pangkat), Sifat 7 (ganti basis), dan Sifat 9 (rantai). Kuasai kelima sifat ini terlebih dahulu.</p></div>
+    </div>
+    <div id="l-t3" class="ltopic" style="display:none">
+      <div class="content-box">
+        <h3 class="g">Logaritma Umum (Log Basis 10) dan Logaritma Natural (ln)</h3>
+        <div class="formula-box"><span class="lbl">Logaritma Umum – Basis 10</span>log x  =  ¹⁰log x   (basis 10, penulisan basis sering dihilangkan)<br><br>log 10 = 1 ,  log 100 = 2 ,  log 1000 = 3<br>log 1 = 0 ,  log 0,1 = −1 ,  log 0,01 = −2</div>
+        <div class="formula-box"><span class="lbl">Logaritma Natural – Basis e</span>ln x  =  ᵉlog x   (basis e ≈ 2,71828...)<br><br>ln 1 = 0 ,  ln e = 1 ,  ln e² = 2<br>ln(eˣ) = x ,  e^(ln x) = x</div>
+        <div class="note-box"><p>Bilangan e (bilangan Euler) ≈ 2,71828. Logaritma natural sering digunakan di bidang fisika, kimia, dan ekonomi. Untuk keperluan SMA pada umumnya, fokus utama adalah logaritma basis 10.</p></div>
+        <div class="tip-box"><div class="tip-icon">💡</div><p>Hafalkan: log 2 ≈ 0,301 dan log 3 ≈ 0,477. Dari dua nilai ini, semua logaritma lain dapat diturunkan. Contoh: log 5 = log (10/2) = 1 − log 2 ≈ 0,699.</p></div>
+        <div class="content-box" style="background:var(--bg2);border:1px solid var(--border2);margin-top:.8rem">
+          <h3>Nilai Logaritma Penting (Basis 10)</h3>
+          <table class="rumus">
+            <tr><th>Logaritma</th><th>Nilai Eksak</th><th>Nilai Desimal</th></tr>
+            <tr><td class="mono">log 2</td><td>−</td><td>≈ 0,301</td></tr>
+            <tr><td class="mono">log 3</td><td>−</td><td>≈ 0,477</td></tr>
+            <tr><td class="mono">log 4</td><td>2 log 2</td><td>≈ 0,602</td></tr>
+            <tr><td class="mono">log 5</td><td>1 − log 2</td><td>≈ 0,699</td></tr>
+            <tr><td class="mono">log 6</td><td>log 2 + log 3</td><td>≈ 0,778</td></tr>
+            <tr><td class="mono">log 7</td><td>−</td><td>≈ 0,845</td></tr>
+            <tr><td class="mono">log 8</td><td>3 log 2</td><td>≈ 0,903</td></tr>
+            <tr><td class="mono">log 9</td><td>2 log 3</td><td>≈ 0,954</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="l-t4" class="ltopic" style="display:none">
+      <div class="content-box">
+        <h3 class="g">Persamaan Logaritma</h3>
+        <div class="formula-box"><span class="lbl">Tipe 1 – Basis Sama</span>ᵃlog f(x) = ᵃlog g(x)  ⟺  f(x) = g(x)<br>Syarat: f(x) > 0 dan g(x) > 0</div>
+        <div class="ex-box g">
+          <div class="ex-lbl">Contoh Tipe 1</div>
+          <div class="ex-q">Selesaikan: ²log (x+3) = ²log (2x−1)</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn g">1</div><div class="st">Basis sama, sehingga numerus disamakan: x + 3 = 2x − 1</div></div>
+            <div class="step"><div class="sn g">2</div><div class="st">3 + 1 = 2x − x  →  x = 4</div></div>
+            <div class="step"><div class="sn g">3</div><div class="st">Cek syarat: x + 3 = 7 > 0 ✓ dan 2x − 1 = 7 > 0 ✓</div></div>
+          </div>
+        </div>
+        <div class="formula-box"><span class="lbl">Tipe 2 – Logaritma = Konstanta</span>ᵃlog f(x) = n  ⟺  f(x) = aⁿ<br>Syarat: f(x) > 0</div>
+        <div class="ex-box g">
+          <div class="ex-lbl">Contoh Tipe 2</div>
+          <div class="ex-q">Selesaikan: ³log (2x−5) = 2</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn g">1</div><div class="st">2x − 5 = 3² = 9</div></div>
+            <div class="step"><div class="sn g">2</div><div class="st">2x = 14  →  x = 7</div></div>
+            <div class="step"><div class="sn g">3</div><div class="st">Cek syarat: 2(7) − 5 = 9 > 0 ✓</div></div>
+          </div>
+        </div>
+        <div class="tip-box"><div class="tip-icon">⚠️</div><p>Setelah mendapatkan nilai x, wajib memeriksa syarat numerus > 0. Jika nilai x yang diperoleh tidak memenuhi syarat, maka nilai tersebut harus dibuang (bukan solusi).</p></div>
+      </div>
+    </div>
+    <div id="l-t5" class="ltopic" style="display:none">
+      <div class="content-box">
+        <h3 class="g">Pertidaksamaan Logaritma</h3>
+        <div class="formula-box"><span class="lbl">Aturan Tanda (Sama seperti Pertidaksamaan Eksponen)</span>Jika a > 1:<br>ᵃlog f(x) &gt; ᵃlog g(x)  ⟺  f(x) &gt; g(x)   (tanda TETAP)<br><br>Jika 0 &lt; a &lt; 1:<br>ᵃlog f(x) &gt; ᵃlog g(x)  ⟺  f(x) &lt; g(x)   (tanda BERBALIK)</div>
+        <div class="ex-box g">
+          <div class="ex-lbl">Contoh 1 – Basis lebih dari 1</div>
+          <div class="ex-q">Selesaikan: ²log (x−1) > 3</div>
+          <div class="ex-a">
+            <div class="step"><div class="sn g">1</div><div class="st">Ubah 3 = ²log 2³ = ²log 8, sehingga: ²log (x−1) > ²log 8</div></div>
+            <div class="step"><div class="sn g">2</div><div class="st">Basis 2 > 1, tanda tetap: x − 1 > 8  →  x > 9</div></div>
+            <div class="step"><div class="sn g">3</div><div class="st">Syarat numerus: x − 1 > 0  →  x > 1. Irisan: x > 9</div></div>
+          </div>
+        </div>
+        <div class="note-box"><p>Jangan lupa mengambil irisan antara hasil pertidaksamaan dengan syarat numerus > 0. Langkah ini yang membedakan jawaban benar dari jawaban salah.</p></div>
+      </div>
+    </div>
+  </div>
+  <div id="l-soal" class="subpanel" style="display:none">
+    <div class="score-bar">
+      <div class="score-info"><div class="score-label">Skor</div><div class="score-val" id="l-score" style="color:var(--green)">0 / 0</div></div>
+      <div class="progress-track"><div class="progress-fill" id="l-progress" style="width:0%;background:var(--green)"></div></div>
+    </div>
+    <div class="filter-chips">
+      <button class="chip active-g" onclick="filterSoal('all','l')">Semua</button>
+      <button class="chip" onclick="filterSoal('mudah','l')">🟢 Mudah</button>
+      <button class="chip" onclick="filterSoal('sedang','l')">🟡 Sedang</button>
+      <button class="chip" onclick="filterSoal('sulit','l')">🔴 Sulit</button>
+    </div>
+    <div id="l-soal-list"></div>
+  </div>
+</div>
+
+<!-- SOLVER -->
+<div id="solver" class="section">
+  <div class="materi-header">
+    <button class="back-btn" onclick="showMain('home')">← Kembali</button>
+    <div class="materi-title">🤖 AI Solver</div>
+  </div>
+  <div class="solver-wrap">
+    <div class="solver-title">Tanya AI untuk Menyelesaikan Soal</div>
+    <div class="solver-sub">Masukkan soal eksponen atau logaritma apa pun. AI akan memberikan solusi lengkap beserta penjelasan setiap langkahnya dalam bahasa Indonesia.</div>
+    <div class="solver-row">
+      <select class="solver-select" id="soal-type">
+        <option value="eksponen">⚡ Eksponen</option>
+        <option value="logaritma">📐 Logaritma</option>
+        <option value="eksponen dan logaritma">🔀 Keduanya</option>
+      </select>
+      <select class="solver-select" id="soal-level">
+        <option value="SMA">SMA Umum</option>
+        <option value="olimpiade matematika">Olimpiade</option>
+        <option value="SMP/dasar">Dasar / SMP</option>
+      </select>
+    </div>
+    <div class="solver-row">
+      <textarea class="solver-input" id="soal-input" rows="3" placeholder="Contoh: Selesaikan 2^(x+3) = 16&#10;Contoh: Hitung ²log 32 + ²log 8&#10;Contoh: (1/3)^(2x-1) > 27"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="solveSoal()" style="width:100%;padding:12px;font-size:14.5px">🚀 Selesaikan dan Jelaskan</button>
+    <div class="loading" id="solver-loading"><div class="spinner"></div>Sedang memproses soal...</div>
+    <div class="solver-result" id="solver-result">
+      <div class="solver-result-head">
+        <div class="solver-result-icon">🎯</div>
+        <div><h4>Solusi Lengkap</h4><div style="font-size:11.5px;color:var(--text3)" id="solver-soal-label"></div></div>
+      </div>
+      <div id="solver-steps-content"></div>
+    </div>
+  </div>
+  <div class="content-box">
+    <h3>Contoh Soal yang Dapat Ditanyakan</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.5rem;margin-top:.8rem">
+      <button class="show-btn" style="text-align:left;padding:9px 12px" onclick="fillSoal('Selesaikan persamaan: 4^x - 5 x 2^x + 4 = 0')">⚡ 4^x − 5·2^x + 4 = 0</button>
+      <button class="show-btn" style="text-align:left;padding:9px 12px" onclick="fillSoal('Hitung nilai dari: ²log 32 - ²log 8 + ²log 4')">📐 ²log 32 − ²log 8 + ²log 4</button>
+      <button class="show-btn" style="text-align:left;padding:9px 12px" onclick="fillSoal('Selesaikan: 9^x + 3^(x+1) - 4 = 0')">⚡ 9^x + 3^(x+1) − 4 = 0</button>
+      <button class="show-btn" style="text-align:left;padding:9px 12px" onclick="fillSoal('Selesaikan pertidaksamaan: ²log(x² - 3x + 2) > 0')">📐 ²log(x²−3x+2) > 0</button>
+      <button class="show-btn" style="text-align:left;padding:9px 12px" onclick="fillSoal('Sederhanakan bentuk akar: √48 + √75 - √12')">⚡ √48 + √75 − √12</button>
+      <button class="show-btn" style="text-align:left;padding:9px 12px" onclick="fillSoal('Jika log 2 = 0,301 dan log 3 = 0,477, tentukan nilai log 72')">📐 Nilai log 72 dari log 2 &amp; log 3</button>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div id="tips" class="section">
+  <div class="materi-header">
+    <button class="back-btn" onclick="showMain('home')">← Kembali</button>
+    <div class="materi-title">✨ Tips &amp; Trik</div>
+  </div>
+  <p class="section-title">⚡ Eksponen — Strategi <span class="a">Cepat</span></p>
+  <div class="trick-card">
+    <div class="trick-num">E1</div>
+    <h4>Ubah Semua ke Basis Prima Terlebih Dahulu</h4>
+    <p>Jika soal mengandung angka seperti 4, 8, 9, 27, 25, atau 125, langkah pertama adalah mengubahnya ke basis prima (2, 3, atau 5).</p>
+    <ul class="ex-list">
+      <li>4 = 2²,  8 = 2³,  16 = 2⁴,  32 = 2⁵,  64 = 2⁶</li>
+      <li>9 = 3²,  27 = 3³,  81 = 3⁴,  243 = 3⁵</li>
+      <li>25 = 5²,  125 = 5³,  625 = 5⁴</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num">E2</div>
+    <h4>Pangkat Nol Selalu Menghasilkan 1</h4>
+    <p>Apa pun basisnya (selama bukan nol), jika pangkatnya nol maka hasilnya selalu 1.</p>
+    <ul class="ex-list">
+      <li>(π + √3 − e)⁰ = 1</li>
+      <li>(a + b + c)⁰ = 1,  asalkan nilainya bukan 0</li>
+      <li>999.999⁰ = 1</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num">E3</div>
+    <h4>Akar = Pangkat Pecahan</h4>
+    <p>Jika menemui bentuk akar dalam soal eksponen, ubah terlebih dahulu menjadi pangkat pecahan.</p>
+    <ul class="ex-list">
+      <li>√x = x^(1/2)</li>
+      <li>∛x = x^(1/3)</li>
+      <li>∜x = x^(1/4)</li>
+      <li>³√x² = x^(2/3)</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num">E4</div>
+    <h4>Soal Berbentuk Kuadrat → Gunakan Substitusi</h4>
+    <p>Jika soal mengandung a^(2x) dan a^x sekaligus, misalkan p = a^x untuk mengubahnya menjadi persamaan kuadrat biasa.</p>
+    <ul class="ex-list">
+      <li>4^x − 3·2^x − 4 = 0  →  p² − 3p − 4 = 0,  di mana p = 2^x</li>
+      <li>9^x − 4·3^x + 3 = 0  →  p² − 4p + 3 = 0,  di mana p = 3^x</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num">E5</div>
+    <h4>Pertidaksamaan Eksponen: Perhatikan Nilai Basis</h4>
+    <p>Basis > 1 → tanda pertidaksamaan tetap. Basis antara 0 dan 1 → tanda pertidaksamaan berbalik.</p>
+    <ul class="ex-list">
+      <li>(1/2)^x &gt; (1/4) = (1/2)²  →  x &lt; 2  (tanda berbalik karena basis 1/2 &lt; 1)</li>
+      <li>3^x &lt; 81 = 3⁴  →  x &lt; 4  (tanda tetap karena basis 3 &gt; 1)</li>
+    </ul>
+  </div>
+  <p class="section-title" style="margin-top:2rem">📐 Logaritma — Strategi <span class="g">Cepat</span></p>
+  <div class="trick-card">
+    <div class="trick-num g">L1</div>
+    <h4>Tiga Nilai Logaritma yang Wajib Dihafalkan</h4>
+    <p>Tiga nilai ini paling sering muncul di soal ujian dan harus dikuasai di luar kepala.</p>
+    <ul class="ex-list g">
+      <li>ᵃlog 1 = 0  (logaritma dari 1 selalu nol, apa pun basisnya)</li>
+      <li>ᵃlog a = 1  (logaritma suatu bilangan terhadap basisnya sendiri = 1)</li>
+      <li>ᵃlog aⁿ = n  (pangkat langsung dapat diturunkan menjadi koefisien)</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num g">L2</div>
+    <h4>Saat Basis Berbeda, Ubah ke Basis yang Sama</h4>
+    <p>Gunakan rumus ganti basis untuk menyamakan semua logaritma ke satu basis yang sama.</p>
+    <ul class="ex-list g">
+      <li>⁴log 8 = log 8 / log 4 = (3 log 2) / (2 log 2) = 3/2</li>
+      <li>⁸log 4 = log 4 / log 8 = 2/3</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num g">L3</div>
+    <h4>Hafalkan Nilai log 2, log 3, log 5, log 7</h4>
+    <p>Dari keempat nilai ini, semua logaritma basis 10 lainnya dapat diturunkan dengan sifat-sifat logaritma.</p>
+    <ul class="ex-list g">
+      <li>log 2 ≈ 0,301  →  log 4 ≈ 0,602,  log 8 ≈ 0,903</li>
+      <li>log 3 ≈ 0,477  →  log 9 ≈ 0,954</li>
+      <li>log 5 = 1 − log 2 ≈ 0,699  (karena 5 = 10/2)</li>
+      <li>log 6 = log 2 + log 3 ≈ 0,778</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num g">L4</div>
+    <h4>Sifat Rantai: Cara Cepat Soal Perkalian Logaritma</h4>
+    <p>Jika menemui perkalian dua logaritma dengan basis dan numerus yang berkaitan, gunakan sifat rantai: ᵃlog b × ᵇlog c = ᵃlog c.</p>
+    <ul class="ex-list g">
+      <li>²log 3 × ³log 8 = ²log 8 = 3</li>
+      <li>⁴log 9 × ⁹log 64 = ⁴log 64 = ⁴log 4³ = 3 × ⁴log 4 = 3 × (1/2 × ²log 4) ... lebih mudah via ganti basis</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num g">L5</div>
+    <h4>Persamaan Logaritma: Jangan Lupakan Syarat Numerus</h4>
+    <p>Setelah mendapatkan nilai x, selalu periksa bahwa semua bagian yang di-logaritmakan (numerus) bernilai positif.</p>
+    <ul class="ex-list g">
+      <li>Numerus = x − 3  →  syarat: x − 3 &gt; 0  →  x &gt; 3</li>
+      <li>Numerus = x² − 4  →  syarat: x² − 4 &gt; 0  →  x &gt; 2 atau x &lt; −2</li>
+    </ul>
+  </div>
+  <div class="trick-card">
+    <div class="trick-num g">L6</div>
+    <h4>Pertidaksamaan Log: Aturan Tanda + Syarat Numerus</h4>
+    <p>Sama seperti pertidaksamaan eksponen, basis menentukan arah tanda. Kemudian ambil irisan dengan syarat numerus > 0.</p>
+    <ul class="ex-list g">
+      <li>²log x &gt; 3  →  x &gt; 2³ = 8  (dan syarat x &gt; 0, sudah terpenuhi)</li>
+      <li>(1/2)log x &gt; 2  →  x &lt; (1/2)² = 1/4  (tanda berbalik, dan syarat x &gt; 0)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="result-popup" id="result-popup">
+  <div class="rp-icon" id="rp-icon">🎉</div>
+  <div><div class="rp-text" id="rp-text">Jawaban benar!</div><div class="rp-sub" id="rp-sub">+1 poin</div></div>
+</div>
+
+<script>
+const soalEksponen = [
+  {id:'e1',level:'mudah',topic:'Definisi',soal:'Berapakah nilai dari 3⁴?',opsi:['27','81','64','243'],jawaban:1,pembahasan:'3⁴ = 3 × 3 × 3 × 3 = 9 × 9 = 81. Pangkat 4 berarti bilangan dikalikan dengan dirinya sendiri sebanyak 4 kali.'},
+  {id:'e2',level:'mudah',topic:'Pangkat Nol',soal:'Berapakah nilai dari (123.456.789)⁰?',opsi:['0','1','123.456.789','Tidak terdefinisi'],jawaban:1,pembahasan:'Setiap bilangan (kecuali 0) yang dipangkatkan nol selalu menghasilkan 1. Jadi (123.456.789)⁰ = 1.'},
+  {id:'e3',level:'mudah',topic:'Pangkat Negatif',soal:'Berapakah nilai dari 2⁻³?',opsi:['8','−8','1/8','−1/8'],jawaban:2,pembahasan:'2⁻³ = 1/2³ = 1/8. Pangkat negatif berarti basis berpindah ke penyebut dan pangkatnya menjadi positif.'},
+  {id:'e4',level:'mudah',topic:'Sifat Eksponen',soal:'Sederhanakan: 2⁴ × 2³',opsi:['4⁷','2⁷','2¹²','(2⁴)³'],jawaban:1,pembahasan:'Perkalian dengan basis sama → pangkat dijumlahkan: 2⁴ × 2³ = 2^(4+3) = 2⁷ = 128.'},
+  {id:'e5',level:'mudah',topic:'Bentuk Akar',soal:'Berapakah nilai dari √144?',opsi:['11','12','13','14'],jawaban:1,pembahasan:'√144 = 12, karena 12² = 144. Hafalkan akar dari bilangan kuadrat sempurna seperti 144, 169, 196, dsb.'},
+  {id:'e6',level:'mudah',topic:'Sifat Eksponen',soal:'Sederhanakan: (2³)²',opsi:['2⁵','2⁶','2⁹','4⁶'],jawaban:1,pembahasan:'Pangkat dari pangkat → kalikan: (2³)² = 2^(3×2) = 2⁶ = 64.'},
+  {id:'e7',level:'sedang',topic:'Persamaan Eksponen',soal:'Selesaikan: 2^(x+1) = 16',opsi:['x = 2','x = 3','x = 4','x = 5'],jawaban:1,pembahasan:'16 = 2⁴, sehingga 2^(x+1) = 2⁴. Karena basis sama: x + 1 = 4, maka x = 3.'},
+  {id:'e8',level:'sedang',topic:'Pangkat Pecahan',soal:'Berapakah nilai 27^(1/3)?',opsi:['3','9','6','4'],jawaban:0,pembahasan:'27^(1/3) = ³√27. Kita cari bilangan yang jika dipangkatkan 3 menghasilkan 27. Jawabannya 3, karena 3³ = 27.'},
+  {id:'e9',level:'sedang',topic:'Sifat Eksponen',soal:'Sederhanakan: 6¹⁰ ÷ 6⁷',opsi:['1³','6³','6¹⁷','36³'],jawaban:1,pembahasan:'Pembagian dengan basis sama → pangkat dikurangi: 6¹⁰ ÷ 6⁷ = 6^(10−7) = 6³ = 216.'},
+  {id:'e10',level:'sedang',topic:'Persamaan Eksponen',soal:'Selesaikan: 4^x = 32',opsi:['x = 2','x = 5/2','x = 3','x = 5'],jawaban:1,pembahasan:'Ubah ke basis 2: (2²)^x = 2⁵ → 2^(2x) = 2⁵ → 2x = 5 → x = 5/2.'},
+  {id:'e11',level:'sedang',topic:'Pertidaksamaan Eksponen',soal:'Selesaikan: 2^x > 16',opsi:['x > 2','x > 3','x > 4','x < 4'],jawaban:2,pembahasan:'16 = 2⁴. Basis 2 > 1, sehingga tanda pertidaksamaan tetap: 2^x > 2⁴ → x > 4.'},
+  {id:'e12',level:'sedang',topic:'Bentuk Akar',soal:'Sederhanakan: √75',opsi:['5√3','3√5','25√3','5√15'],jawaban:0,pembahasan:'√75 = √(25 × 3) = √25 × √3 = 5√3. Langkahnya adalah mencari faktor kuadrat sempurna dari 75, yaitu 25.'},
+  {id:'e13',level:'sulit',topic:'Substitusi',soal:'Selesaikan: 4^x − 5·2^x + 4 = 0',opsi:['x = 0 atau x = 2','x = 1 atau x = 2','x = 0 atau x = 1','x = 2 atau x = 3'],jawaban:0,pembahasan:'Misalkan p = 2^x. Persamaan menjadi p² − 5p + 4 = 0 → (p−1)(p−4) = 0 → p = 1 atau p = 4. Untuk 2^x = 1 = 2⁰ → x = 0. Untuk 2^x = 4 = 2² → x = 2. Jadi x = 0 atau x = 2.'},
+  {id:'e14',level:'sulit',topic:'Pertidaksamaan Eksponen',soal:'Selesaikan: (1/3)^(x−2) ≤ 27',opsi:['x ≥ −1','x ≥ 5','x ≤ 5','x ≥ 1'],jawaban:0,pembahasan:'27 = 3³ = (1/3)⁻³. Sehingga: (1/3)^(x−2) ≤ (1/3)^(−3). Basis 1/3 < 1 → tanda berbalik: x − 2 ≥ −3 → x ≥ −1.'},
+  {id:'e15',level:'sulit',topic:'Substitusi',soal:'Nilai x yang memenuhi 9^x + 3^(x+1) − 4 = 0 adalah ...',opsi:['x = 0','x = 1/2','x = −1','x = 1'],jawaban:0,pembahasan:'9^x = (3^x)². Misalkan p = 3^x: p² + 3p − 4 = 0 → (p+4)(p−1) = 0 → p = 1 (karena p > 0). 3^x = 1 = 3⁰ → x = 0.'},
+  {id:'e16',level:'sulit',topic:'Pangkat Pecahan',soal:'Nilai dari (8/27)^(−2/3) adalah ...',opsi:['4/9','9/4','2/3','3/2'],jawaban:1,pembahasan:'(8/27)^(−2/3) = (27/8)^(2/3) = (³√(27/8))² = (3/2)² = 9/4.'},
+  {id:'e17',level:'mudah',topic:'Definisi',soal:'Berapakah nilai 5² + 2³?',opsi:['25','33','35','40'],jawaban:1,pembahasan:'5² = 25 dan 2³ = 8. Jadi 5² + 2³ = 25 + 8 = 33.'},
+  {id:'e18',level:'sedang',topic:'Sifat Eksponen',soal:'Sederhanakan: (2a²b³)² ÷ (4a³b²)',opsi:['ab²','a·b⁴','2ab²','ab⁴'],jawaban:3,pembahasan:'(2a²b³)² = 4a⁴b⁶. Kemudian dibagi (4a³b²): 4a⁴b⁶ ÷ 4a³b² = a^(4−3) · b^(6−2) = ab⁴.'},
+  {id:'e19',level:'sulit',topic:'Bentuk Akar',soal:'Rasionalkan penyebut: 1/(√5 − √3)',opsi:['(√5+√3)/2','(√5−√3)/2','(√5+√3)/8','√5−√3'],jawaban:0,pembahasan:'Kalikan dengan (√5+√3)/(√5+√3): = (√5+√3) / ((√5)²−(√3)²) = (√5+√3) / (5−3) = (√5+√3) / 2.'},
+  {id:'e20',level:'sulit',topic:'Persamaan Eksponen',soal:'Jika 2^a = 3 dan 2^b = 5, maka 2^(3a−2b) = ...',opsi:['27/25','3/5','9/5','125/27'],jawaban:0,pembahasan:'2^(3a−2b) = 2^(3a) / 2^(2b) = (2^a)³ / (2^b)² = 3³ / 5² = 27/25.'},
+];
+
+const soalLog = [
+  {id:'l1',level:'mudah',topic:'Definisi',soal:'Berapakah nilai ²log 8?',opsi:['2','3','4','8'],jawaban:1,pembahasan:'²log 8 = 3, karena 2³ = 8. Artinya, 2 harus dipangkatkan 3 untuk menghasilkan 8.'},
+  {id:'l2',level:'mudah',topic:'Sifat Log',soal:'Berapakah nilai ⁵log 1?',opsi:['0','1','5','1/5'],jawaban:0,pembahasan:'ᵃlog 1 = 0 untuk semua basis. Alasannya: a⁰ = 1, sehingga pangkatnya adalah 0.'},
+  {id:'l3',level:'mudah',topic:'Sifat Log',soal:'Berapakah nilai ³log 3?',opsi:['0','1','3','1/3'],jawaban:1,pembahasan:'ᵃlog a = 1 untuk semua basis. Alasannya: a¹ = a, sehingga pangkatnya adalah 1.'},
+  {id:'l4',level:'mudah',topic:'Log Basis 10',soal:'Berapakah nilai log 100? (basis 10)',opsi:['1','2','10','100'],jawaban:1,pembahasan:'log 100 = log 10² = 2 × log 10 = 2 × 1 = 2. Atau langsung: 10² = 100, jadi log 100 = 2.'},
+  {id:'l5',level:'mudah',topic:'Sifat Log',soal:'Nilai ²log 4 + ²log 8 = ?',opsi:['3','5','6','12'],jawaban:1,pembahasan:'Gunakan sifat penjumlahan: ²log(4 × 8) = ²log 32 = ²log 2⁵ = 5.'},
+  {id:'l6',level:'mudah',topic:'Definisi',soal:'Berapakah nilai ⁴log 64?',opsi:['2','3','4','16'],jawaban:1,pembahasan:'4 dipangkatkan berapa untuk menghasilkan 64? 4¹ = 4, 4² = 16, 4³ = 64. Jadi ⁴log 64 = 3.'},
+  {id:'l7',level:'sedang',topic:'Sifat Log',soal:'Nilai ²log 48 − ²log 3 = ?',opsi:['3','4','6','16'],jawaban:1,pembahasan:'²log(48/3) = ²log 16 = ²log 2⁴ = 4.'},
+  {id:'l8',level:'sedang',topic:'Ganti Basis',soal:'Nilai ⁴log 32 = ?',opsi:['2/5','5/2','4','8'],jawaban:1,pembahasan:'⁴log 32 = log 32 / log 4 = (5 log 2) / (2 log 2) = 5/2.'},
+  {id:'l9',level:'sedang',topic:'Persamaan Log',soal:'Selesaikan: ²log(x−1) = 3',opsi:['x = 7','x = 8','x = 9','x = 10'],jawaban:2,pembahasan:'²log(x−1) = 3 → x − 1 = 2³ = 8 → x = 9. Pemeriksaan syarat: x − 1 = 8 > 0 ✓'},
+  {id:'l10',level:'sedang',topic:'Sifat Log',soal:'Nilai 2·log 5 + log 4 = ?',opsi:['1','2','log 14','log 100'],jawaban:1,pembahasan:'2·log 5 = log 5² = log 25. Kemudian log 25 + log 4 = log(25 × 4) = log 100 = 2.'},
+  {id:'l11',level:'sedang',topic:'Nilai Log',soal:'Jika log 2 = 0,301, tentukan nilai log 50.',opsi:['1,301','1,699','0,699','1,477'],jawaban:1,pembahasan:'log 50 = log(100/2) = log 100 − log 2 = 2 − 0,301 = 1,699.'},
+  {id:'l12',level:'sedang',topic:'Pertidaksamaan',soal:'Selesaikan: ²log x > 4',opsi:['x > 4','x > 8','x > 16','x > 2'],jawaban:2,pembahasan:'²log x > 4 = ²log 2⁴ = ²log 16. Basis 2 > 1, tanda tetap: x > 16. Syarat numerus x > 0 sudah terpenuhi.'},
+  {id:'l13',level:'sulit',topic:'Persamaan Log',soal:'Selesaikan: ²log x + ²log(x−2) = 3',opsi:['x = 4','x = −2','x = 4 dan x = −2','Tidak ada solusi'],jawaban:0,pembahasan:'²log(x(x−2)) = 3 → x(x−2) = 8 → x²−2x−8 = 0 → (x−4)(x+2) = 0 → x = 4 atau x = −2. Pemeriksaan: x = 4 memenuhi syarat numerus (x > 0 dan x−2 > 0). x = −2 tidak memenuhi (x < 0). Jadi hanya x = 4.'},
+  {id:'l14',level:'sulit',topic:'Ganti Basis',soal:'Nilai ⁴log 9 × ³log 16 = ?',opsi:['3','4','6','8'],jawaban:1,pembahasan:'⁴log 9 = log9/log4 = 2log3/2log2. ³log 16 = log16/log3 = 4log2/log3. Dikalikan: (2log3/2log2) × (4log2/log3) = 2×4/2 = 4.'},
+  {id:'l15',level:'sulit',topic:'Pertidaksamaan',soal:'Selesaikan: ²log(x²−5x+6) > 1',opsi:['x > 4 atau x < 1','1 < x < 2 atau 3 < x < 4','x < 2 atau x > 3','x > 4'],jawaban:0,pembahasan:'²log(x²−5x+6) > ²log 2 → x²−5x+6 > 2 → x²−5x+4 > 0 → (x−1)(x−4) > 0 → x < 1 atau x > 4. Syarat numerus: (x−2)(x−3) > 0 → x < 2 atau x > 3. Irisan: x < 1 atau x > 4.'},
+  {id:'l16',level:'sulit',topic:'Ganti Basis',soal:'Jika ²log 3 = a, maka ⁸log 18 = ?',opsi:['(a+1)/3','(2a+1)/3','a+1','a/3'],jawaban:1,pembahasan:'⁸log 18 = ²log 18 / ²log 8 = ²log(2×3²) / 3 = (1 + 2a) / 3.'},
+  {id:'l17',level:'mudah',topic:'Log Basis 10',soal:'Berapakah nilai log 0,01? (basis 10)',opsi:['−1','−2','0,01','2'],jawaban:1,pembahasan:'0,01 = 10⁻², sehingga log 10⁻² = −2.'},
+  {id:'l18',level:'sedang',topic:'Log Natural',soal:'Nilai ln(e³) = ?',opsi:['e³','3','3e','1/3'],jawaban:1,pembahasan:'ln(e³) = 3 × ln e = 3 × 1 = 3, karena ln e = 1.'},
+  {id:'l19',level:'sedang',topic:'Sifat Rantai',soal:'Nilai ³log 5 × ⁵log 81 = ?',opsi:['2','4','3','log 81'],jawaban:1,pembahasan:'Gunakan sifat rantai: ³log 5 × ⁵log 81 = ³log 81 = ³log 3⁴ = 4.'},
+  {id:'l20',level:'sulit',topic:'Substitusi',soal:'Selesaikan: (log x)² − 4 log x + 3 = 0',opsi:['x = 10 atau x = 1000','x = 100 atau x = 10','x = 1 atau x = 100','x = 0,1 atau x = 100'],jawaban:0,pembahasan:'Misalkan p = log x: p² − 4p + 3 = 0 → (p−1)(p−3) = 0 → p = 1 atau p = 3. Untuk log x = 1 → x = 10. Untuk log x = 3 → x = 1000.'},
+];
+
+let scores = {e:{correct:0,total:0,answered:{}}, l:{correct:0,total:0,answered:{}}};
+
+function showMain(id){
+  document.querySelectorAll('.home-section,.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active','active-log'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {home:0,eksponen:1,logaritma:2,solver:3,tips:4};
+  if(map[id]!==undefined){
+    if(id==='logaritma') tabs[2].classList.add('active-log');
+    else tabs[map[id]].classList.add('active');
+  }
+  if(id==='eksponen' && !document.getElementById('e-soal-list').innerHTML) renderSoal('e',soalEksponen,'all');
+  if(id==='logaritma' && !document.getElementById('l-soal-list').innerHTML) renderSoal('l',soalLog,'all');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showSubtab(panelId, section){
+  const parent = document.getElementById(section);
+  parent.querySelectorAll('.subpanel').forEach(p=>{p.style.display='none'});
+  document.getElementById(panelId).style.display='block';
+  const btn = event.target;
+  parent.querySelectorAll(':scope > .subtopic-tabs > .subtab').forEach(b=>b.classList.remove('active','active-g'));
+  if(section==='logaritma') btn.classList.add('active-g'); else btn.classList.add('active');
+}
+
+function showEkspTopic(id){
+  document.querySelectorAll('.etopic').forEach(e=>e.style.display='none');
+  document.getElementById(id).style.display='block';
+  const btns = document.querySelectorAll('#e-materi > .subtopic-tabs button');
+  btns.forEach(b=>b.classList.remove('active'));
+  const idx = ['e-t1','e-t2','e-t3','e-t4','e-t5','e-t6'].indexOf(id);
+  if(btns[idx]) btns[idx].classList.add('active');
+}
+
+function showLogTopic(id){
+  document.querySelectorAll('.ltopic').forEach(e=>e.style.display='none');
+  document.getElementById(id).style.display='block';
+  const btns = document.querySelectorAll('#l-materi > .subtopic-tabs button');
+  btns.forEach(b=>b.classList.remove('active-g'));
+  const idx = ['l-t1','l-t2','l-t3','l-t4','l-t5'].indexOf(id);
+  if(btns[idx]) btns[idx].classList.add('active-g');
+}
+
+function renderSoal(prefix, data, filter){
+  const container = document.getElementById(prefix+'-soal-list');
+  const filtered = filter==='all' ? data : data.filter(s=>s.level===filter);
+  container.innerHTML = filtered.map(s=>`
+    <div class="soal-card" id="card-${s.id}">
+      <div class="soal-meta">
+        <span class="level-badge ${s.level==='mudah'?'lv-easy':s.level==='sedang'?'lv-med':'lv-hard'}">${s.level==='mudah'?'Mudah':s.level==='sedang'?'Sedang':'Sulit'}</span>
+        <span class="topic-badge">${s.topic}</span>
+      </div>
+      <div class="soal-text">${s.soal}</div>
+      <div class="options">${s.opsi.map((o,i)=>`
+        <button class="option" onclick="pilihJawaban('${prefix}','${s.id}',${i},${s.jawaban})" id="opt-${s.id}-${i}">
+          <strong style="color:var(--accent2);margin-right:4px">${['A','B','C','D'][i]}.</strong> ${o}
+        </button>`).join('')}
+      </div>
+      <button class="show-btn" onclick="togglePembahasan('${s.id}')">Lihat Pembahasan</button>
+      <div class="pembahasan" id="pem-${s.id}">
+        <div class="pem-title">Pembahasan</div>
+        <div class="pem-content">${s.pembahasan}</div>
+      </div>
+    </div>`).join('');
+  restoreAnswers(prefix);
+  updateScore(prefix);
+}
+
+function restoreAnswers(prefix){
+  Object.entries(scores[prefix].answered).forEach(([id,{chosen,correct,jawaban}])=>{
+    const btn = document.getElementById('opt-'+id+'-'+chosen);
+    if(btn){
+      document.querySelectorAll(`[id^="opt-${id}-"]`).forEach(b=>b.disabled=true);
+      btn.classList.add(correct?'correct':'wrong');
+      if(!correct){const jb=document.getElementById('opt-'+id+'-'+jawaban);if(jb)jb.classList.add('correct');}
+    }
+  });
+}
+
+function filterSoal(filter, prefix){
+  const data = prefix==='e' ? soalEksponen : soalLog;
+  renderSoal(prefix, data, filter);
+  const chips = document.querySelectorAll(`#${prefix==='e'?'eksponen':'logaritma'} .filter-chips .chip`);
+  chips.forEach(c=>c.classList.remove('active','active-g'));
+  event.target.classList.add(prefix==='l'?'active-g':'active');
+}
+
+function pilihJawaban(prefix,id,chosen,jawaban){
+  if(scores[prefix].answered[id]) return;
+  const isCorrect = chosen===jawaban;
+  scores[prefix].answered[id] = {chosen,correct:isCorrect,jawaban};
+  if(isCorrect) scores[prefix].correct++;
+  scores[prefix].total++;
+  document.querySelectorAll(`[id^="opt-${id}-"]`).forEach(b=>b.disabled=true);
+  document.getElementById('opt-'+id+'-'+chosen).classList.add(isCorrect?'correct':'wrong');
+  if(!isCorrect) document.getElementById('opt-'+id+'-'+jawaban).classList.add('correct');
+  showPopup(isCorrect);
+  updateScore(prefix);
+}
+
+function togglePembahasan(id){
+  const el = document.getElementById('pem-'+id);
+  el.classList.toggle('show');
+  event.target.textContent = el.classList.contains('show')?'Tutup Pembahasan':'Lihat Pembahasan';
+}
+
+function updateScore(prefix){
+  const {correct,total} = scores[prefix];
+  const pct = total>0?(correct/total*100):0;
+  document.getElementById(prefix+'-score').textContent = correct+' / '+total;
+  document.getElementById(prefix+'-progress').style.width = pct+'%';
+}
+
+function showPopup(correct){
+  const popup = document.getElementById('result-popup');
+  document.getElementById('rp-icon').textContent = correct?'🎉':'😕';
+  document.getElementById('rp-text').textContent = correct?'Jawaban benar!':'Jawaban kurang tepat.';
+  document.getElementById('rp-sub').textContent = correct?'+1 poin':'Pelajari pembahasannya ya.';
+  popup.classList.add('show');
+  setTimeout(()=>popup.classList.remove('show'),2500);
+}
+
+async function solveSoal(){
+  const soal = document.getElementById('soal-input').value.trim();
+  if(!soal){alert('Masukkan soal terlebih dahulu.');return;}
+  const type = document.getElementById('soal-type').value;
+  const level = document.getElementById('soal-level').value;
+  const loading = document.getElementById('solver-loading');
+  const result = document.getElementById('solver-result');
+  loading.classList.add('show');
+  result.classList.remove('show');
+
+  const prompt = `Kamu adalah guru matematika SMA yang menjelaskan dengan bahasa Indonesia yang jelas.
+
+Selesaikan soal ${type} berikut untuk tingkat ${level}: "${soal}"
+
+Berikan jawaban HANYA dalam format JSON ini (tanpa teks lain, tanpa backtick):
+{"jawaban":"jawaban akhir singkat","langkah":[{"no":1,"judul":"judul langkah","penjelasan":"penjelasan detail"},{"no":2,"judul":"judul langkah","penjelasan":"penjelasan detail"}],"tips":"tips singkat untuk soal serupa"}`;
+
+  try{
+    const resp = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1500,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    if(!resp.ok){
+      const err = await resp.json().catch(()=>({}));
+      throw new Error(err.error?.message || 'HTTP status '+resp.status);
+    }
+    const data = await resp.json();
+    const text = data.content.filter(i=>i.type==='text').map(i=>i.text).join('');
+    const clean = text.replace(/```json|```/g,'').trim();
+    let parsed;
+    try{parsed=JSON.parse(clean);}
+    catch(pe){const m=clean.match(/\{[\s\S]*\}/);if(m)parsed=JSON.parse(m[0]);else throw new Error('Format respons tidak valid.');}
+    document.getElementById('solver-soal-label').textContent = soal;
+    document.getElementById('solver-steps-content').innerHTML =
+      `<div style="background:rgba(108,99,255,.09);border-radius:8px;padding:.8rem 1rem;margin-bottom:1rem;display:flex;gap:.7rem;align-items:center">
+        <span style="font-size:1.1rem">🎯</span>
+        <div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px">Jawaban</div>
+        <div style="font-size:1rem;font-weight:700;color:var(--accent2)">${parsed.jawaban}</div></div>
+      </div>
+      ${parsed.langkah.map(l=>`<div class="s-step"><div class="s-step-n">${l.no}</div>
+        <div><strong style="color:var(--text);font-size:13px;display:block;margin-bottom:2px">${l.judul}</strong>${l.penjelasan}</div></div>`).join('')}
+      ${parsed.tips?`<div class="tip-box" style="margin-top:.8rem"><div class="tip-icon">💡</div><p>${parsed.tips}</p></div>`:''}`;
+    loading.classList.remove('show');
+    result.classList.add('show');
+  }catch(e){
+    loading.classList.remove('show');
+    document.getElementById('solver-steps-content').innerHTML =
+      `<div style="color:var(--red);font-size:13.5px;padding:.5rem 0;line-height:1.8">
+        <strong>Gagal memproses soal.</strong><br>Detail: ${e.message}<br><br>
+        Pastikan koneksi internet stabil, lalu coba kembali.
+      </div>`;
+    result.classList.add('show');
+  }
+}
+
+function fillSoal(text){
+  document.getElementById('soal-input').value=text;
+  document.getElementById('soal-input').focus();
+}
+
+renderSoal('e',soalEksponen,'all');
+renderSoal('l',soalLog,'all');
+</script>
+</body>
+</html>
